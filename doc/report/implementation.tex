@@ -10,10 +10,10 @@ algorithms in \GAP, it works only with permutation groups, so for a
 general group $G$ it first calculates a faithful permutation
 representation, ie an injective homomorphism $\lambda : G \to
 \Sym{X}$, for some finite set $X$, which exists due to the well-known theorem by Cayley. It
-then work with the image $\lambda(G)$, or rather with $H \leq S_{\abs{X}}$ such that $H \cong \lambda(G)$.
+then works with the image $\lambda(G)$, or rather with $H \leq S_{\abs{X}}$ such that $H \cong \lambda(G)$.
 
 Maybe the most important motivation for the \GAP~package developed in
-this project is the idea that if $G$ is a matrix group, and one work
+this project is the idea that if $G$ is a matrix group, and one works
 with the matrices directly instead of first converting to
 permutations, then perhaps one could use the additional structure, that
 is otherwise thrown away, and come up with a faster algorithm. The code is 
@@ -38,7 +38,7 @@ time to find them later.
 
 To conclude, we have a trade-off between time and space, and in this
 project, both of the above strategies are available to the user of the
-package. The concrete representation of the trees are as hash tables,
+package. The concrete representation of the trees is as hash tables,
 where the keys are the points and the values are the edge labels of
 the unique edges directed towards the root, ie we use
 ''back-pointers''. This makes it possible to perform in constant time
@@ -59,23 +59,23 @@ a new one, but it may happen that the tree becomes more balanced if it
 is recomputed using all generators than if it is extended. If the tree
 is not balanced, then \ref{alg:trace} will take more time, and this is
 in fact the function where most time is spent. In \cite{seress03} it
-is claimed that this problem with unbalanced trees are more common for
-matrix groups, and empirical studies in this project has shown that in
+is claimed that this problem with unbalanced trees is more common for
+matrix groups, and empirical studies in this project have shown that in
 most cases, it is better to recompute the Schreier trees every time.
 
 \subsection{Shallow trees}
 There are algorithms for the creation of Schreier trees that are
 guaranteed to make the Schreier trees \emph{shallow}, ie balanced, so
-that the they have worst-case logarithmic height. This is crucial if
+that they have worst-case logarithmic height. This is crucial if
 one wants to have good worst-case complexity, and two algorithms are
 described in \cite{seress03}, one deterministic and one probabilistic.
-In this project the deterministic algorithm have been implemented,
+In this project the deterministic algorithm has been implemented,
 which is also described in \cite{seress91}. It is too complicated to
 be included here in more detail, but the essential idea is to choose a
 different set of edge labels, rather than the given generators.
 
 \section{Orbit sizes}
-As have been noted earlier, using the Schreier-Sims algorithm for a
+As has been noted earlier, using the Schreier-Sims algorithm for a
 matrix group $G \leq \GL(d, q)$ is in a sense doomed from the
 beginning, since the complexity is exponential in $d$ when $G$ acts on
 $\F_q^d$. One manifestation of doom in this case is that the orbits
@@ -85,7 +85,7 @@ groups. This will make our Schreier trees huge and a large amount of Schreier ge
 \subsection{Alternating actions}
 To avoid large orbits, one can use another action of $G$. However,
 only if the action is faithful is it a permutation representation of
-$G$, and this is needed if the Schreier-Sims algoritm is going to
+$G$, and this is needed if the Schreier-Sims algorithm is going to
 work, otherwise we will calculate a base and strong generating set for the quotient of $G$ with the kernel of the action.
 
 In \cite{butler76}, a clever trick was introduced where base points are
@@ -109,8 +109,8 @@ Instead of one orbit of size $k$ we therefore have two orbits of size
 $k/l$ and $l$, and since $k \geq k/l + l$ whenever $l \geq 2$ we will for
 example need to compute and sift fewer Schreier generators. On the
 other hand, our base will probably be longer when using this trick,
-and empirical studies in this project has shown that it is not always
-a good idea, but it nevertheless implemented and can be used.
+and empirical studies in this project have shown that it is not always
+a good idea, but it is nevertheless implemented and can be used.
 
 \subsection{Eigenspaces}
 Another method for producing smaller orbits is described in \cite{murray95}. The idea is to choose the base points to be eigenvectors of the given generator matrices.
@@ -118,7 +118,7 @@ Another method for producing smaller orbits is described in \cite{murray95}. The
 Recall from linear algebra that the \emph{characteristic polynomial}
 of a matrix $A \in \GL (d, q)$ is $c_A(x) = \det (xI - A)$ where $I$
 is the identity matrix, and an \emph{eigenvalue} of $A$ is a root of
-$c_A(x)$.  Normally, and \emph{eigenvector} is defined as a vector $v
+$c_A(x)$.  Normally, an \emph{eigenvector} is defined as a vector $v
 \in \F_q^d$ such that $v^A = \lambda v$ where $\lambda$ is an
 eigenvalue of $A$, or equivalently $v^{g(A)} = 0$ where $g(x)$ is a
 linear factor of $c_A(x)$. Here we use a more general version of the
@@ -142,7 +142,7 @@ single matrices, and the orbit of a matrix group $G = \gen{S}$ need
 not be small just because we choose as base point an eigenvector of
 one of the generators in $S$, but if we choose a base point that is an
 eigenvector of several generators, then it turns out that the orbit
-size are more often small. In \cite{murray95} these issues are
+size is more often small. In \cite{murray95} these issues are
 investigated and experimented with in some detail, and a heuristic for
 finding base points that will hopefully give small orbits is
 developed. This has also been implemented in \GAP, and in this project
@@ -157,7 +157,7 @@ the so-called \emph{Verify} routine by Sims, which is an algorithm for
 verifying if a proposed base and SGS are complete, and the nearly
 linear time algorithm for finding a base and an SGS. The complete
 descriptions of these algorithms are beyond the scope of this report,
-but for completeness we include brief accounts on them.
+but for completeness we include brief accounts of them.
 
 \subsection{The Verify routine}
 

@@ -2,7 +2,7 @@
 It is well-known in computer science that probabilistic algorithms
 often turn out to be much simpler in structure than the corresponding
 deterministic algorithms for the same problem, while still producing
-good solutions. That the algoritms are simpler usually means that they
+good solutions. That the algorithms are simpler usually means that they
 can be made more efficient and are easier to implement. 
 
 On the other hand, the drawback with the probabilistic approach is
@@ -53,7 +53,7 @@ and thus the theorem follows.
 
 This suggests a probabilistic algorithm for computing a base and a
 strong generating set. Given a partial base and partial strong
-generating set for $G$, compute Schreier trees and chose random
+generating set for $G$, compute Schreier trees and choose random
 elements uniformly from $G$. Use \ref{alg:membership} on each element,
 and if it returns a non-trivial residue, add it to the partial SGS,
 and possibly augment the base.
@@ -127,7 +127,7 @@ Indeed, \ref{alg:random_schreier} is simpler than \ref{alg:ss} and
 implementations are usually faster. However, it is not clear how the
 algorithm \texttt{Random} should be constructed. First of all, we need
 random bits, and the generation of pseudo-random bits is an old
-problem in computer science, see \cite{papadimitriou94} and \cite{knuth97}, which we will not dwell into. Instead, we will assume that uniformly random bits are available.
+problem in computer science, see \cite{papadimitriou94} and \cite{knuth97}, which we will not dwell on. Instead, we will assume that uniformly random bits are available.
 
 \section{Random group elements}
 
@@ -144,8 +144,8 @@ this is too slow for our purposes.
 
 The practical algorithms are instead \emph{heuristics}, see
 \cite{kann99}, for which there are no \emph{proven} guarantees for any
-uniformly randomness, but instead experimentation and statistical
-analysis has shown them to be good. It appears that the most
+uniform randomness, but instead experimentation and statistical
+analysis have shown them to be good. It appears that the most
 successful algorithm is the \emph{product replacement} algorithm, also
 called ''Shake'', which is originally an idea by Charles Leedham-Green and
 Leonard Soicher, and is described in \cite{lg95}. 
@@ -191,11 +191,11 @@ element.
 Evidently, the algorithm is very cheap in terms of time and space. The
 questions that remain are how the state $S$ should be initialised and
 how $m$ should be chosen, and the ability of the algorithm to generate
-uniformly random group elements are highly dependent on the answers.
+uniformly random group elements is highly dependent on the answers.
 In \cite{lg95} the suggestion is that $m = \max (10, 2n + 1)$ and that
 $S$ is initialised to contain the generators $g_1, \dotsc, g_n$, the
 rest being identity elements. Moreover, the state should be
-initiliased by calling \ref{alg:shake} a number $K$ of times and
+initialised by calling \ref{alg:shake} a number $K$ of times and
 discarding the results, and the suggestion is that $K \geq 60$.
 
 In \cite{niemeyer01} this algorithm is also described, as well as a
