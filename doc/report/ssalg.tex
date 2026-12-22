@@ -5,7 +5,7 @@ We will now describe the Schreier-Sims algorithm, and the references we are usin
 \section{Background and motivation} \label{ss_background}
 The overall goal for work in group theory is to understand groups, and
 to answer various questions about groups. In particular, in CGT the
-interest is focused on questions of algorithmic nature, so given a
+interest is focused on questions of an algorithmic nature, so given a
 group $G$ we are interested in algorithms for things like the following:
 \begin{itemize}
 \item What is $\abs{G}$?
@@ -34,12 +34,12 @@ G = G^0 \geq G^1 \geq \dotsb \geq G^n = 1
 Each $g \in G$ can be written $g = g_1 u_1$ where $u_1$ is a
 representative of $G^1 g$ and $g_1 \in G^1$, and inductively we can
 factorize $g$ as $g = u_n u_{n - 1} \dotsm u_1$, since the subgroup chain
-reaches $1$. Moreover, this factorization is \emph{unique} since for each $i$ the cosets of $G^{i + 1}$ partition $G^i$, and by the same reason, different group elements will have different factorizations.
+reaches $1$. Moreover, this factorization is \emph{unique} since for each $i$ the cosets of $G^{i + 1}$ partition $G^i$, and for the same reason, different group elements will have different factorizations.
 
 We thus see that if we know generating sets for the subgroups in such
 a subgroup chain, and if we know a right transversal $T^i$ of the cosets of
 $G^{i + 1}$ in $G^i$ for each $i = 0, \dotsc, n - 1$, then we could easily
-solve at least the first two listed problems listed in section
+solve at least the first two problems listed in section
 \ref{ss_background}. By Lagrange we know $\abs{G} = \abs{T^1}
 \abs{G^1}$ and inductively $\abs{G} = \abs{T^1} \dotsm \abs{T^n}$,
 which solves the first problem. Using the factorization we have a
@@ -58,7 +58,7 @@ G \geq G_{\alpha_1} \geq \dotsb \geq G_{\alpha_1, \dotsc, \alpha_n} = 1
 Let $G^i = G_{\alpha_1, \dotsc, \alpha_i}$ for $i = 1, \dotsc, n$. A generating set $S$ for $G$ such that $\gen{S \cap G^i} = G^i$ for all $i$ is called a \emph{strong generating set} (SGS) for $G$.
 \end{deff}
 
-The concept of a base and strong generating was first introduced in
+The concept of a base and strong generating set was first introduced in
 \cite{sims70} in the context of permutation groups, and is of
 fundamental importance, though mainly for permutation groups. We
 already know that the first two of our problems can be solved if we
@@ -90,8 +90,8 @@ Definition \ref{def_cayley}. Let the vertices of the graph be $X$ and the edges
 be $\{(p, p^g) \mid p \in X, g \in G\}$, where the edge $(p, p^g)$ is
 labelled by $g$. Obviously the orbits of the action are the connected
 components of this graph, so $\alpha_1^G$ is the component containing
-$\alpha_1$. We are interested in finding this orbit and to store it in
-a datatstructure, and we are thus led to consider a spanning tree of
+$\alpha_1$. We are interested in finding this orbit and storing it in
+a datastructure, and we are thus led to consider a spanning tree of
 the connected component, since such a tree contains enough information
 for us. The edges of the graph that are left out do not give us any
 additional relevant information about the action of $G$, only
@@ -108,7 +108,7 @@ considerably easier to store than graphs.
 The Schreier tree can be computed by a simple breadth-first search of
 the component containing $\alpha$, and thus we have an algorithm for
 finding the orbits. However, it is of course not a computationally
-good idea to explictly generate the graph, then compute the connected
+good idea to explicitly generate the graph, then compute the connected
 components and finally find the Schreier trees. A breadth-first search
 to find the Schreier tree can be done without the graph itself, as
 demonstrated by \ref{alg:orbit}.
@@ -257,7 +257,7 @@ and thus $H^i_{\alpha_{i + 1}} = H^{i + 1}$.
 \end{proof}
 
 As observed earlier, we are often given a group in the form of a
-generating set, but Schreier-Sims algorithm requires a partial base
+generating set, but the Schreier-Sims algorithm requires a partial base
 and a partial strong generating set as input. Those are easy to
 compute, though, using \ref{alg:partial_bsgs}. The algorithm also
 makes sure that the partial strong generating set is closed under
@@ -296,7 +296,7 @@ implemented when $G$ is a matrix group.
 \end{algorithm}
 
 \section{Schreier's Lemma}
-The name Schreier in Schreier-Sims algorithm comes from the following
+The name Schreier in the Schreier-Sims algorithm comes from the following
 result, which in our case allows us to find a generating set for a stabiliser. It
 first appeared in \cite{schreier27}, and our proof is originally from \cite{hall59}.
 \begin{theorem}[Schreier's Lemma] \label{schreiers_lemma}
@@ -333,7 +333,7 @@ $a_i^{-1} = t_{i + 1} s_i^{-1} t_i^{-1} = t_{i + 1} s_i^{-1}
 Finally, since $h \in H$ and $\gen{S_H} \leq H$ we have $t_{n + 1} = (a_1 a_2 \dotsm a_n)^{-1} h \in H$, so $t_{n + 1}$ is the coset representative of $H$, and therefore $t_{n + 1} = 1$. Thus $H \leq \gen{S_H}$.
 \end{proof}
 
-Our situtation is that we have a group $G = \gen{S}$ acting on the finite set
+Our situation is that we have a group $G = \gen{S}$ acting on the finite set
 $X$, and we want to use Schreier's Lemma to find the generators
 (usually called the \emph{Schreier generators}) for the stabiliser
 $G_{\alpha}$, where $\alpha \in X$. If we compute a Schreier tree for
@@ -670,7 +670,7 @@ inductively downwards. This is shown in \ref{alg:ss_main} and \ref{alg:ss}.
 
 \subsection{Matrix groups}
 As can be seen in the given algorithms, the main part of the
-Schreier-Sims algorithm is indepedent of the particular type of group,
+Schreier-Sims algorithm is independent of the particular type of group,
 but we are interested in the situation where $G \leq \GL(d, q)$ for
 some $d \geq 1$ and some $q = p^r$ where $p$ is a prime number and $r
 \geq 1$. Here, $d$ is called the \emph{degree} of $G$ and is the
@@ -756,7 +756,7 @@ $\OR{\log{\abs{S}}}$ time since the size of the set
 
 For \ref{alg:trace} we just note that in a tree with vertex set $V$,
 the depth of any node is bounded by $\abs{V}$. In our case the
-vertices of the Schreier tree is the points of the orbit, which may be
+vertices of the Schreier tree are the points of the orbit, which may be
 the whole of $X$ if the action is transitive. Therefore we see that
 \ref{alg:trace} takes time $\OR{\abs{X} d^4}$.
 

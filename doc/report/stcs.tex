@@ -23,12 +23,12 @@ when a given number of cosets have been defined, and this can be used
 if one knows an upper bound on the number of cosets.
 
 In our case, we want to use the last case of Theorem \ref{thm_leon}.
-At level $i$ of Schreier-Sims algorithm, we know that the base and SGS
+At level $i$ of the Schreier-Sims algorithm, we know that the base and SGS
 are complete for higher levels, and want to verify that $H^{i + 1} =
 H^i_{\alpha_{i + 1}}$, which by the theorem is equivalent to $[H^i :
 H^{i + 1}] = \abs{\alpha_{i + 1}^{H^i}}$ and since we can compute a
 Schreier tree for $\alpha_{i + 1}^{H^i}$ we know the orbit size. Thus,
-if we can compute $[H^i : H^{i + 1}]$ using coset enumeration and it turns out to be equal the
+if we can compute $[H^i : H^{i + 1}]$ using coset enumeration and it turns out to be equal to the
 orbit size, it is unnecessary to compute any Schreier generators and
 check for membership.
 
@@ -112,7 +112,7 @@ some experimentation was carried out to determine a good value of $M$.
 \end{algorithm}
 
 The Schreier-Todd-Coxeter-Sims algorithm is known to perform
-particularly good when the input partial base and SGS are actually
+particularly well when the input partial base and SGS are actually
 already complete. Thus, it can be used for \emph{verification} of the output
 from a probabilistic algorithm, and in this project it is mainly used
 in that way, to verify the output from the probabilistic algorithm

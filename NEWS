@@ -2,10 +2,10 @@
 The dates are given in the format YYYY-MM-DD. More details can be found in the
 _C_h_a_n_g_e_L_o_g.
 22000044--1100--0077 New release with unimportant changes. Release is mainly for syncing
-           the main release files with te Debian package.
+           the main release files with the Debian package.
 22000044--0099--1111 A somewhat complete manual now exists, and the code has had some
            cosmetic updates and more documentation. The package is now
-           considered to be in beta stage, and the Debian packages has been
+           considered to be in beta stage, and the Debian package has been
            somewhat changed.
 22000044--0088--1199 The so-called Verify routine by Sims has been implemented, from the
            description in Seress book. This seems to be a better strong
@@ -23,7 +23,7 @@ _C_h_a_n_g_e_L_o_g.
 22000044--0088--1100 An algorithm highly inspired by the nearly linear time algorithm,
            described in Seress book as well as in the 1991 paper by Babai et
            al, has been implemented. Some parts of the nearly linear time
-           algorithm has not yet been implemented though, in particular the
+           algorithm have not yet been implemented though, in particular the
            "short Schreier trees". The implementation is still very slow,
            though, so the fastest version is still the standard deterministic
            algorithm.
@@ -49,7 +49,7 @@ _C_h_a_n_g_e_L_o_g.
 
            The package is now also available as a Debian package, and is
            advertised on freshmeat.net
-22000044--0077--0088 The implementation of Schreier-Todd-Coxeter-Sims algorithm seems to
+22000044--0077--0088 The implementation of the Schreier-Todd-Coxeter-Sims algorithm seems to
            be working now. It is however still very slow, and there are
            possibly some mistakes in the handling of relations, since it
            appears that the coset enumeration never finishes successfully.
@@ -58,7 +58,7 @@ _C_h_a_n_g_e_L_o_g.
            (which is Shake). This way some inverse matrix calculations are
            avoided.
 
-           Also included is a not yet finished implementation of Schreier-Todd-
+           Also included is a not yet finished implementation of the Schreier-Todd-
            Coxeter-Sims algorithm, which uses coset enumeration to possibly
            decrease the number of Schreier generators that are considered at
            each level of the standard Schreier-Sims algorithm.
@@ -75,8 +75,8 @@ _C_h_a_n_g_e_L_o_g.
            terminates, and the number is calculated from the given probability.
            If lower and/or upper bounds on the group order are known, they are
            used in the algorithm.
-22000044--0066--2299 Added more Options to control when some features of the algorthim
-           are used, sine it seems that, in particular, the tricks of extending
+22000044--0066--2299 Added more Options to control when some features of the algorithm
+           are used, since it seems that, in particular, the tricks of extending
            Schreier trees and using alternating actions do not always make
            things go faster. Also incorporated some GAP-related improvements
            due to Alexander Hulpke, and a selection of an initial store of base
@@ -87,7 +87,7 @@ _C_h_a_n_g_e_L_o_g.
            called "SimpleSchreierTree" and it seems to make the algorithm go
            faster by a factor 2.
 22000044--0066--2244 The trick of using alternating actions at different levels of the
-           algorthim has now been implemented. Each base point in the initial
+           algorithm has now been implemented. Each base point in the initial
            partial base is preceded by the one-dimensional subspace (ie the
            line) containing it, and the projective action of the group is used
            on this line.
